@@ -1,106 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Mrs. Ayesha Faizan ❤️</title>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#260d2d"><title>Mrs Ayesha Faizan Birthday Surprise</title>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Georgia,serif;color:#fff;text-align:center;min-height:100vh;
-    background:radial-gradient(circle at top,#6b174e 0,#250b35 48%,#10051d 100%);overflow-x:hidden}
-  .wrap{max-width:850px;margin:auto;padding:28px 16px 60px;position:relative;z-index:1}
-  h1{font-size:clamp(2.1rem,8vw,4.4rem);margin:18px 0 8px;color:#ffd6ed;text-shadow:0 0 18px #ff5bbd}
-  h2{color:#ffe2f2;font-size:clamp(1.3rem,5vw,2rem)}
-  p{font-size:1.12rem;line-height:1.7}
-  .tag{color:#ffd1eb;letter-spacing:2px;text-transform:uppercase}
-  .card{background:#ffffff12;border:1px solid #ffffff35;border-radius:24px;padding:24px;margin:22px auto;backdrop-filter:blur(6px);box-shadow:0 12px 35px #0005}
-  .decor{font-size:clamp(2rem,8vw,4rem);line-height:1.5;word-spacing:12px}
-  button{border:0;border-radius:999px;padding:14px 23px;margin:8px;font-size:1rem;font-weight:bold;cursor:pointer;color:#4c1237;background:linear-gradient(135deg,#ffe0f0,#ff8fc9);box-shadow:0 5px 18px #ff68b466}
-  button:active{transform:scale(.97)}
-  #surprise{display:none;margin-top:18px;font-size:1.1rem;line-height:1.8}
-  .letter{font-style:italic;color:#ffe8f4}
-  .small{font-size:.92rem;color:#f5c9e2}
-  .float{position:fixed;top:-40px;z-index:0;pointer-events:none;animation:fall linear forwards}
-  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.15}}
-  .cake{font-size:5rem;filter:drop-shadow(0 0 18px #ff86c9)}
-  .glow{animation:pulse 1.8s infinite alternate}
-  @keyframes pulse{from{text-shadow:0 0 8px #ff8acb}to{text-shadow:0 0 28px #fff,0 0 45px #ff4eb2}}
-  canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#74305c,#321538 48%,#160b20);color:white;text-align:center;font-family:Georgia,serif;min-height:100vh}
+button{border:0;border-radius:28px;padding:13px 21px;margin:7px;background:linear-gradient(135deg,#ff83b8,#e83c88);color:white;font-weight:bold;font-size:1rem;cursor:pointer}
+input{padding:14px;border:2px solid #ff9dc5;border-radius:14px;text-align:center;font-size:1.4rem;letter-spacing:8px;width:180px}
+#lock{min-height:100vh;display:grid;place-items:center;padding:20px}.card,.panel{width:min(92%,820px);margin:20px auto;padding:25px 20px;border:1px solid #ffffff38;border-radius:24px;background:#ffffff12;box-shadow:0 15px 45px #0005}
+#birthday{display:none;max-width:900px;margin:auto;padding:28px 14px 55px;position:relative;z-index:2}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;color:#ffe0ee;text-shadow:0 0 24px #ff6fae}h2{color:#ffd1e4}p{font-size:1.08rem;line-height:1.7}
+.pill{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:8px 15px;font:12px Arial;letter-spacing:2px}
+.icons{font-size:clamp(2.5rem,9vw,4rem);margin:20px;letter-spacing:7px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.photos figure{margin:0;border-radius:16px;overflow:hidden;background:#ffffff16}.photos img{width:100%;height:155px;object-fit:cover}.photos figcaption{padding:9px;color:#ffe0ee}
+@media(max-width:520px){.photos{grid-template-columns:1fr 1fr}.photos figure:last-child{grid-column:1/-1}.photos img{height:125px}}
+.feature{padding:14px;margin:10px 0;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff20;line-height:1.6}.feature b{color:#ffd1e4}
+.note{text-align:left;line-height:1.85;white-space:pre-line}#extra,#reply{display:none}
+#fireworks{position:fixed;inset:0;z-index:5;pointer-events:none}.float{position:fixed;bottom:-30px;z-index:1;animation:rise linear forwards}@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.small{font:12px Arial;color:#ffd9e8}
+</style></head><body>
 <canvas id="fireworks"></canvas>
-<main class="wrap">
-  <div class="tag">A little celebration made with love</div>
-  <h1 class="glow">Happy Birthday!</h1>
-  <h2>Mrs. Ayesha Faizan ❤️</h2>
-  <div class="decor">🎀 🌹 🧸 💝 🍫 🎁</div>
+<section id="lock"><div class="card">
+<div style="font-size:60px">🔐💗</div><div class="pill">A LITTLE SURPRISE JUST FOR YOU</div>
+<h1>Only for<br><span style="color:#ff9fc5">Ayesha ❤️</span></h1>
+<p>My Birthday Queen, enter our special code to open your surprise. 🎀</p>
+<input id="pass" type="password" inputmode="numeric" maxlength="3" placeholder="•••" aria-label="Password"><br>
+<button onclick="unlock()">Unlock My Surprise 💌</button><p id="error" class="small"></p>
+<div class="small">A secret from your Hubby Faizan</div></div></section>
+<main id="birthday">
+<div class="pill">A SPECIAL DAY • FOR MY SPECIAL PERSON</div>
+<h1>Happy Birthday<br><span style="color:#ff9fc5">Mrs Ayesha Faizan ❤️</span></h1>
+<p>My love, my sweet heart, my Tiddii Bubu, my jaan — today is all about you! 🌍🎀</p>
+<div class="icons">🎂 🌹 🧸 🍫 🎁</div>
+<section class="panel"><h2>Your Birthday Treats 🎀</h2>
+<div class="photos">
+<figure><img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=700&q=85" alt="Birthday cake"><figcaption>Birthday Cake 🎂</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=85" alt="Teddy bear"><figcaption>A cuddly Teddy 🧸</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1548907040-4d42bfc2b5a3?auto=format&fit=crop&w=700&q=85" alt="Chocolates"><figcaption>Sweet Chocolates 🍫</figcaption></figure>
+</div><p>Flowers, gifts, cake, chocolates and a teddy — a little birthday happiness, wrapped with lots of love. 🌹🎁</p></section>
+<section class="panel"><h2>Why You Are So Special to Me ❤️</h2>
+<div class="feature">👀 <b>Your beautiful eyes</b><br>Their expressions make every moment feel special.</div>
+<div class="feature">✨ <b>Your lovely hair and smile</b><br>Those little things that make you unmistakably you.</div>
+<div class="feature">🌷 <b>Your personality</b><br>Your caring, sweet, thoughtful and one-of-a-kind way of being.</div>
+<div class="feature">💗 <b>Your heart</b><br>Your kindness, warmth and the love you bring into the lives around you.</div>
+<div class="feature">🥰 <b>All the little things</b><br>Your cute moods, your words, your laughter and our memories.</div>
+<p>I love you for being yourself, Ayesha. ❤️</p></section>
+<section class="panel"><h2>A Birthday Wish for You 💌</h2>
+<p class="note">Happiest Birthday my love, my better half, my whole world! ❤️🌍🎀
 
-  <section class="card">
-    <div class="cake">🎂</div>
-    <h2>Today is all about you, my Tiddii Bubu!</h2>
-    <p>May Allah bless you with happiness, good health, peace, and countless beautiful moments. May every lovely wish of your heart come true. Ameen. ❤️</p>
-    <button onclick="startFireworks()">🎆 Celebrate with fireworks</button>
-    <button onclick="showSurprise()">🎁 Open your surprise</button>
-    <div id="surprise">
-      <div class="decor">💐 🌷 🧸 🍫 💝 🎁</div>
-      <h2>For my birthday queen 👑</h2>
-      <p class="letter">My love, my sweetheart, my Tiddii Bubu, my jaan — you are so special. I hope your day is filled with smiles, sweet surprises, and all the happiness you deserve. Sending you flowers, chocolates, a teddy, a cake, and lots of love!</p>
-      <p><strong>With love, your hubby Faizan ❤️</strong></p>
-    </div>
-  </section>
+Meri pyari Ayesha, Allah Pak tumhari zindagi ko khushiyon, sehat, sukoon aur kamyabiyon se bhar de. Tumhari har jaiz dua qubool ho, tum hamesha muskurati raho aur tumhare har naye din mein rehmat aur barkat ho.
 
-  <section class="card">
-    <h2>💌 A special birthday letter</h2>
-    <p class="letter">Happiest Birthday, my love! ❤️🌍🎀<br>
-    My better half, my whole world — may your life always shine with joy. Keep smiling, keep shining, and never forget how precious you are. I pray that Allah keeps you safe, grants you success, and fills your days with barakah. Ameen. 🫀</p>
-    <p><strong>Happy Birthday, Mrs. Ayesha Faizan!</strong></p>
-    <p class="small">Lots of love — Apka hubby Faizan ❤️</p>
-  </section>
-  <p class="decor">🌹 🧸 🍫 🎂 🎁 💐</p>
-  <p class="small">Made especially for Ayesha ❤️</p>
+I hope your birthday is as beautiful and special as you are. Thank you for being you. May this new year bring countless reasons to smile.
+
+Lots of love,
+Apka Hubby Faizan ❤️</p>
+<button onclick="document.getElementById('extra').style.display='block';this.style.display='none'">Open One More Love Note 💌</button>
+<p id="extra" class="note">My Tiddii Bubu, meri shahzadi, meri gudiya rani — you deserve happiness, respect, peace and every beautiful thing life can bring. Keep shining and keep smiling. Happy Birthday once again! ❤️🌹</p></section>
+<section class="panel"><h2>One Little Question… 💞</h2><p>Will you send your hubby a little love back?</p>
+<button onclick="showReply()">I Love You Too, Faizan ❤️</button><button onclick="showReply()">Sending You Lots of Love 💗</button>
+<p id="reply">Awww! This little surprise is filled with love for you. ❤️🥹</p></section>
+<p class="small">Made with love • From your Hubby Faizan ❤️</p><p>🎆 Happy Birthday, my Birthday Queen! 🎆</p>
 </main>
 <script>
-function showSurprise(){
-  document.getElementById('surprise').style.display='block';
-  startFireworks();
-}
-function confetti(){
-  const symbols=['💖','🌹','🎀','✨','💐','🎉'];
-  const el=document.createElement('div');
-  el.className='float';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  el.style.left=Math.random()*100+'vw';
-  el.style.fontSize=(18+Math.random()*24)+'px';
-  el.style.animationDuration=(4+Math.random()*4)+'s';
-  document.body.appendChild(el);setTimeout(()=>el.remove(),8500);
-}
-setInterval(confetti,450);
-
-const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
-let particles=[];
-function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
-addEventListener('resize',resize);resize();
-function burst(x,y){
-  for(let i=0;i<65;i++){
-    const a=Math.random()*Math.PI*2,s=1+Math.random()*4;
-    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*25,
-      hue:Math.random()*360});
-  }
-}
-function startFireworks(){
-  for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height*.65),i*260);
-}
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  particles=particles.filter(p=>p.life>0);
-  for(const p of particles){
-    p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
-    ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life/90})`;
-    ctx.beginPath();ctx.arc(p.x,p.y,2.3,0,Math.PI*2);ctx.fill();
-  }
-  requestAnimationFrame(animate);
-}
-animate();
-</script>
-</body>
-</html>
+function unlock(){if(document.getElementById('pass').value==='229'){document.getElementById('lock').style.display='none';document.getElementById('birthday').style.display='block';burst();setTimeout(burst,700);setTimeout(burst,1500)}else{document.getElementById('error').textContent='That code did not open the surprise. Try again 💗'}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function showReply(){document.getElementById('reply').style.display='block';burst()}
+function floatHeart(){let e=document.createElement('div');e.className='float';e.textContent=['💗','💕','✨','🌸'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),10000)}setInterval(floatHeart,650);
+const c=document.getElementById('fireworks'),ctx=c.getContext('2d');let W,H,parts=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',resize);resize();
+function burst(){for(let k=0;k<3;k++){let x=W*(.18+Math.random()*.64),y=H*(.12+Math.random()*.45);for(let i=0;i<65;i++){let a=Math.PI*2*i/65,s=1+Math.random()*3.8;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*30,h:Math.random()*360})}}}
+setInterval(()=>{if(document.getElementById('birthday').style.display==='block')burst()},2300);
+function draw(){ctx.clearRect(0,0,W,H);parts=parts.filter(p=>p.life-->0);for(let p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;ctx.fillStyle=`hsla(${p.h},100%,72%,${p.life/100})`;ctx.fillRect(p.x,p.y,3,3)}requestAnimationFrame(draw)}draw();
+</script></body></html>
