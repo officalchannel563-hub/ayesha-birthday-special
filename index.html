@@ -1,23 +1,40 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#260d2d"><title>Mrs Ayesha Faizan Birthday Surprise</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#74305c,#321538 48%,#160b20);color:white;text-align:center;font-family:Georgia,serif;min-height:100vh}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#74305c,#321538 48%,#160b20);color:white;text-align:center;font-family:Georgia,serif;min-height:100vh}
 button{border:0;border-radius:28px;padding:13px 21px;margin:7px;background:linear-gradient(135deg,#ff83b8,#e83c88);color:white;font-weight:bold;font-size:1rem;cursor:pointer}
 input{padding:14px;border:2px solid #ff9dc5;border-radius:14px;text-align:center;font-size:1.4rem;letter-spacing:8px;width:180px}
-#lock{min-height:100vh;display:grid;place-items:center;padding:20px}.card,.panel{width:min(92%,820px);margin:20px auto;padding:25px 20px;border:1px solid #ffffff38;border-radius:24px;background:#ffffff12;box-shadow:0 15px 45px #0005}
+#lock{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card,.panel{width:min(92%,820px);margin:20px auto;padding:25px 20px;border:1px solid #ffffff38;border-radius:24px;background:#ffffff12;box-shadow:0 15px 45px #0005}
 #birthday{display:none;max-width:900px;margin:auto;padding:28px 14px 55px;position:relative;z-index:2}
-h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;color:#ffe0ee;text-shadow:0 0 24px #ff6fae}h2{color:#ffd1e4}p{font-size:1.08rem;line-height:1.7}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;color:#ffe0ee;text-shadow:0 0 24px #ff6fae}
+h2{color:#ffd1e4}
+p{font-size:1.08rem;line-height:1.7}
 .pill{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:8px 15px;font:12px Arial;letter-spacing:2px}
 .icons{font-size:clamp(2.5rem,9vw,4rem);margin:20px;letter-spacing:7px}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.photos figure{margin:0;border-radius:16px;overflow:hidden;background:#ffffff16}.photos img{width:100%;height:155px;object-fit:cover}.photos figcaption{padding:9px;color:#ffe0ee}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photos figure{margin:0;border-radius:16px;overflow:hidden;background:#ffffff16}
+.photos img{width:100%;height:155px;object-fit:cover}
+.photos figcaption{padding:9px;color:#ffe0ee}
 @media(max-width:520px){.photos{grid-template-columns:1fr 1fr}.photos figure:last-child{grid-column:1/-1}.photos img{height:125px}}
-.feature{padding:14px;margin:10px 0;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff20;line-height:1.6}.feature b{color:#ffd1e4}
-.note{text-align:left;line-height:1.85;white-space:pre-line}#extra,#reply{display:none}
-#fireworks{position:fixed;inset:0;z-index:5;pointer-events:none}.float{position:fixed;bottom:-30px;z-index:1;animation:rise linear forwards}@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.feature{padding:14px;margin:10px 0;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff20;line-height:1.6}
+.feature b{color:#ffd1e4}
+.note{text-align:left;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
+#extra,#reply{display:none}
+#fireworks{position:fixed;inset:0;z-index:5;pointer-events:none}
+.float{position:fixed;bottom:-30px;z-index:1;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 .small{font:12px Arial;color:#ffd9e8}
-</style></head><body>
+.song-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:12px}
+.love-note{background:linear-gradient(145deg,#ffffff15,#ff7bb51c);border:1px solid #ffb6d433}
+.love-note .note{font-size:1rem}
+</style>
+</head>
+<body>
 <canvas id="fireworks"></canvas>
 <section id="lock"><div class="card">
 <div style="font-size:60px">🔐💗</div><div class="pill">A LITTLE SURPRISE JUST FOR YOU</div>
@@ -26,17 +43,28 @@ h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;color:#ffe0ee;text-shadow:0
 <input id="pass" type="password" inputmode="numeric" maxlength="3" placeholder="•••" aria-label="Password"><br>
 <button onclick="unlock()">Unlock My Surprise 💌</button><p id="error" class="small"></p>
 <div class="small">A secret from your Hubby Faizan</div></div></section>
+
 <main id="birthday">
 <div class="pill">A SPECIAL DAY • FOR MY SPECIAL PERSON</div>
 <h1>Happy Birthday<br><span style="color:#ff9fc5">Mrs Ayesha Faizan ❤️</span></h1>
 <p>My love, my sweet heart, my Tiddii Bubu, my jaan — today is all about you! 🌍🎀</p>
 <div class="icons">🎂 🌹 🧸 🍫 🎁</div>
+
+<section class="panel">
+<h2>A Song Just for You 🎶</h2>
+<p>Janam Janam — from <i>Dilwale</i>, sung by Arijit Singh and Antara Mitra. 💗</p>
+<iframe class="song-frame" src="https://www.youtube-nocookie.com/embed/pIBoAh4OXhQ?rel=0" title="Janam Janam - Dilwale official lyrical video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p class="small">Tap the play button on the video to start the song. If it does not load here, use the link below.</p>
+<p><a href="https://www.youtube.com/watch?v=pIBoAh4OXhQ" target="_blank" rel="noopener" style="color:#ffd1e4">Play Janam Janam on YouTube 🎵</a></p>
+</section>
+
 <section class="panel"><h2>Your Birthday Treats 🎀</h2>
 <div class="photos">
 <figure><img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=700&q=85" alt="Birthday cake"><figcaption>Birthday Cake 🎂</figcaption></figure>
 <figure><img src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=85" alt="Teddy bear"><figcaption>A cuddly Teddy 🧸</figcaption></figure>
 <figure><img src="https://images.unsplash.com/photo-1548907040-4d42bfc2b5a3?auto=format&fit=crop&w=700&q=85" alt="Chocolates"><figcaption>Sweet Chocolates 🍫</figcaption></figure>
 </div><p>Flowers, gifts, cake, chocolates and a teddy — a little birthday happiness, wrapped with lots of love. 🌹🎁</p></section>
+
 <section class="panel"><h2>Why You Are So Special to Me ❤️</h2>
 <div class="feature">👀 <b>Your beautiful eyes</b><br>Their expressions make every moment feel special.</div>
 <div class="feature">✨ <b>Your lovely hair and smile</b><br>Those little things that make you unmistakably you.</div>
@@ -44,6 +72,7 @@ h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;color:#ffe0ee;text-shadow:0
 <div class="feature">💗 <b>Your heart</b><br>Your kindness, warmth and the love you bring into the lives around you.</div>
 <div class="feature">🥰 <b>All the little things</b><br>Your cute moods, your words, your laughter and our memories.</div>
 <p>I love you for being yourself, Ayesha. ❤️</p></section>
+
 <section class="panel"><h2>A Birthday Wish for You 💌</h2>
 <p class="note">Happiest Birthday my love, my better half, my whole world! ❤️🌍🎀
 
@@ -55,19 +84,104 @@ Lots of love,
 Apka Hubby Faizan ❤️</p>
 <button onclick="document.getElementById('extra').style.display='block';this.style.display='none'">Open One More Love Note 💌</button>
 <p id="extra" class="note">My Tiddii Bubu, meri shahzadi, meri gudiya rani — you deserve happiness, respect, peace and every beautiful thing life can bring. Keep shining and keep smiling. Happy Birthday once again! ❤️🌹</p></section>
+
+<section class="panel love-note"><h2>A Special Love Note, From My Heart 💗</h2>
+<div class="note">༺ 𝐇𝐚𝐩𝐩𝐲 𝐁𝐢𝐫𝐭𝐡𝐝𝐚𝐲, 𝐌𝐲 𝐅𝐚𝐯𝐨𝐫𝐢𝐭𝐞 𝐏𝐞𝐫𝐬𝐨𝐧 🥹🫀🌍 ༻
+
+*_تمہاری ہنسی سے روشن میری ہر شام رہے،_*
+*_تمہارے نام سے شروع ہر خوشی کا پیغام رہے،_*
+*_خدا کرے تمہارے چہرے پہ مسکراہٹ سجی رہے،_*
+*_تمہاری زندگی محبتوں کے نام رہے۔ 🥹🌹🫀_*
+
+𓍯𓂃𓏧♡ *𝐎𝐧 𝐲𝐨𝐮𝐫 𝐬𝐩𝐞𝐜𝐢𝐚𝐥 𝐝𝐚𝐲, 𝐈 𝐰𝐢𝐬𝐡 𝐲𝐨𝐮 𝐚𝐥𝐥 𝐭𝐡𝐞 𝐡𝐚𝐩𝐩𝐢𝐧𝐞𝐬𝐬 𝐢𝐧 𝐭𝐡𝐢𝐬 𝐰𝐨𝐫𝐥𝐝. 🎂🪄 May Allah protect you from every sadness, bless your heart with endless peace, open the doors of success for you, and give you countless reasons to smile. May every silent prayer of yours be answered in the most beautiful way. آمین ثم آمین۔ 🤲🏻💖🕊️*
+
+𓆩♡𓆪 *𝑴𝒆𝒓𝒊 𝒅𝒖𝒏𝒊𝒚𝒂 𝒌𝒂 𝒔𝒂𝒃 𝒔𝒆 𝒑𝒚𝒂𝒓𝒂 𝒉𝒊𝒔𝒔𝒂*… 🫀🌎💋
+
+*تمہــ۬ـۧۛـ𝆊۬یں مانگا ہــ۬ـۧۛـ𝆊۬ے رب ســ۬ـۧۛـ𝆊۬ے بڑی محبــ۬ـۧۛـ𝆊۬ت کے ساتــ۬ـۧۛـ𝆊۬ھ،*
+*تمہیــ۬ـۧۛـ𝆊۬ں چاہــ۬ـۧۛـ𝆊۬ا ہــ۬ـۧۛـ𝆊۬ے دل نے بڑی عقیــ۬ـۧۛـ𝆊۬دت کے ســ۬ـۧۛـ𝆊۬اتھ،*
+*تمــ۬ـۧۛـ𝆊۬ہاری خوشــ۬ـۧۛـ𝆊۬یوں پہ لکــ۬ـۧۛـ𝆊۬ھ دوں میــ۬ـۧۛـ𝆊۬ں اپنی ہر دعــ۬ـۧۛـ𝆊۬ا،*
+*تمــ۬ـۧۛـ𝆊۬ہاری راہــ۬ـۧۛـ𝆊۬وں مــ۬ـۧۛـ𝆊۬یں بچھا دوں پھــ۬ـۧۛـ𝆊۬ول وفــ۬ـۧۛـ𝆊۬ا کے*،
+*تمــ۬ـۧۛـ𝆊۬ہارے حصــ۬ـۧۛـ𝆊۬ے مــ۬ـۧۛـ𝆊۬یں آئیں صــ۬ـۧۛـ𝆊۬رف خوشــ۬ـۧۛـ𝆊۬یاں اور سکون،*
+*تمــ۬ـۧۛـ𝆊۬ہاری زندگــ۬ـۧۛـ𝆊۬ی مہکــ۬ـۧۛـ𝆊۬تی رہے محبــ۬ـۧۛـ𝆊۬ت کی طرح،*
+*تمہــ۬ـۧۛـ𝆊۬ارا ہر آنــ۬ـۧۛـ𝆊۬ے والا سال پہلے سے حــ۬ـۧۛـ𝆊۬سین ہو،*
+*تمہــ۬ـۧۛـ𝆊۬اری ہر صبــ۬ـۧۛـ𝆊۬ح روشن، ہر شام پُرســ۬ـۧۛـ𝆊۬کون ہو،*
+*تم جہــ۬ـۧۛـ𝆊۬اں بھی رہــ۬ـۧۛـ𝆊۬و، رب کی رحمت تمــ۬ـۧۛـ𝆊۬ہارے ســ۬ـۧۛـ𝆊۬اتھ رہے،*
+*اور تمــ۬ـۧۛـ𝆊۬ہاری مســ۬ـۧۛـ𝆊۬کراہٹ ہمیــ۬ـۧۛـ𝆊۬شہ میرے دل کے پــ۬ـۧۛـ𝆊۬اس رہــ۬ـۧۛـ𝆊۬ے*۔ 🥹🤍🌷🫂
+
+𝙈𝙚𝙧𝙞 𝙥𝙤𝙤𝙧𝙞 𝙙𝙪𝙣𝙞𝙮𝙖 〬⃝̥̽💗 𝙈𝙚𝙧𝙞 𝙯𝙞𝙣𝙙𝙖𝙜𝙞 🎀〬⃝̥̽𝙈𝙚𝙧𝙖 𝙨𝙪𝙠𝙤𝙤𝙣 💗〬⃝̥̽𝙈𝙚𝙧𝙞 𝙧𝙖𝙝𝙖𝙩 🎀〬⃝̥̽ 𝙈𝙚𝙧𝙞 𝙘𝙝𝙖𝙝𝙖𝙩 💗〬⃝̥̽ 𝙈𝙮 𝙬𝙝𝙤𝙡𝙚 𝙬𝙤𝙧𝙡𝙙🎀〬⃝̥̽𝙈𝙮 𝙚𝙫𝙚𝙧𝙮𝙩𝙝𝙞𝙣𝙜💗〬⃝̥̽𝙈𝙚𝙧𝙚 𝙟𝙞𝙜𝙖𝙧 𝙠𝙖 𝙩𝙪𝙠𝙧𝙖🎀〬⃝̥̽𝙈𝙚𝙧𝙞 𝙟𝙖𝙖𝙣 💗〬⃝̥̽𝙈𝙚𝙧𝙚 𝙘𝙝𝙚𝙝𝙧𝙚 𝙠𝙞 𝙨𝙢𝙞𝙡𝙚🎀〬⃝̥̽ 𝙈𝙚𝙧𝙞 𝙠𝙝𝙪𝙨𝙝𝙞 💗〬⃝̥̽𝙈𝙚𝙧𝙖 𝙨𝙖𝙗 𝙠𝙪𝙘𝙝 ✰٭⃟🌍🫀🥹𝙒𝙞𝙨𝙝𝙞𝙣𝙜 𝙮𝙤𝙪 𝙢𝙖𝙣𝙮 𝙢𝙖𝙣𝙮 𝙝𝙖𝙥𝙥𝙮 𝙧𝙚𝙩𝙪𝙧𝙣𝙨 𝙤𝙛 𝙩𝙝𝙚 𝙙𝙖𝙮  𝙢𝙮 𝙟𝙖𝙖𝙣𝙚𝙢𝙖𝙣 ✰٭⃟🤍✨𝘼𝙡𝙡𝙖𝙝 𝙩𝙪𝙢𝙝𝙚𝙞𝙣 𝙝𝙖𝙢𝙚𝙨𝙝𝙖 𝙠𝙝𝙪𝙨𝙝 𝙧𝙖𝙠𝙝𝙚 𝙠𝙖𝙢𝙮𝙖𝙗 𝙧𝙖𝙠𝙝𝙚, 𝙝𝙖𝙧 𝙠𝙝𝙪𝙨𝙝𝙞 𝙩𝙪𝙢𝙝𝙖𝙧𝙚 𝙢𝙪𝙦𝙖𝙙𝙙𝙖𝙧 𝙢𝙚𝙞𝙣 𝙡𝙞𝙠𝙝 𝙙𝙚🫶🏻🌍✰٭⃟💗💋🎀🎂
+
+*مـٓ٘͜ـیری شـٓ٘͜ـہـٓ٘͜ـزادی 💗*
+*آئـٓ٘͜ـی لَو یـٓ٘͜ـو 💗*
+*مـٓ٘͜ـیری جـٓ٘͜ـانـٓ٘͜ـا 💗*
+*آئـٓ٘͜ـی لَو یـٓ٘͜ـو 💗*
+*مـٓ٘͜ـیری شـٓ٘͜ـہـٓ٘͜ـزادی 💗*
+*آئـٓ٘͜ـی لَو یـٓ٘͜ـو 💗*
+*مـٓ٘͜ـیری جـٓ٘͜ـان 💗*
+*آئـٓ٘͜ـی لَو یـٓ٘͜ـو 💗*
+*مـٓ٘͜ـیری کـٓ٘͜ـائـٓ٘͜ـنـٓ٘͜ـات 💗*
+*مـٓ٘͜ـیـٓ٘͜ـری دُنـٓ٘͜ـیـٓ٘͜ـا 💗*
+*مـٓ٘͜ـیـٓ٘͜ـرا سـٓ٘͜ـکـٓ٘͜ـون 💗*
+*مـٓ٘͜ـیـٓ٘͜ـرا قـٓ٘͜ـرار 💗*
+*مـٓ٘͜ـیـٓ٘͜ـرا سـٓ٘͜ـب کـٓ٘͜ـچـٓ٘͜ـھ 💗
+*〬⃝̥̽🎀مـٓ٘͜ـیـٓ٘͜ـں آج بـٓ٘͜ـہـٓ٘͜ـت خـٓ٘͜ـوش ہـٓ٘͜ـوں، بـٓ٘͜ـہـٓ٘͜ـت زیـٓ٘͜ـادہ، کـٓ٘͜ـیـٓ٘͜ـونـٓ٘͜ـکـٓ٘͜ـہ آج کـٓ٘͜ـے دن مـٓ٘͜ـیـٓ٘͜ـری شـٓ٘͜ـہـٓ٘͜ـزادی، مـٓ٘͜ـیـٓ٘͜ـری چـٓ٘͜ـھـٓ٘͜ـوٹی جـٓ٘͜ـان اِس✰٭⃟💗🫂🎂 زِنـٓ٘͜ـدگـٓ٘͜ـی مـٓ٘͜ـیـٓ٘͜ـں آئی تـٓ٘͜ـھـٓ٘͜ـی، مـٓ٘͜ـیـٓ٘͜ـرا سـٓ٘͜ـکـٓ٘͜ـون بـٓ٘͜ـنـٓ٘͜ـنـٓ٘͜ـے کـٓ٘͜ـے لِـٓ٘͜ـیے، مـٓ٘͜ـیـٓ٘͜ـرا قـٓ٘͜ـرار بـٓ٘͜ـنـٓ٘͜ـنـٓ٘͜ـے کـٓ٘͜ـے لِـٓ٘͜ـیے، مـٓ٘͜ـیـٓ٘͜ـرا سـٓ٘͜ـب کـٓ٘͜ـچـٓ٘͜ـھ بـٓ٘͜ـنـٓ٘͜ـنـٓ٘͜ـے کـٓ٘͜ـے لِـٓ٘͜ـیے، مـٓ٘͜ـیـٓ٘͜ـری دُنـٓ٘͜ـیـٓ٘͜ـا بـٓ٘͜ـنـٓ٘͜ـنـٓ٘͜ـے کـٓ٘͜ـے لِـٓ٘͜ـیے ✰٭⃟🩵🌍💋🌷〬⃝̥̽🎀*
+
+𓆩♡𓆪 𝑨𝒏𝒅 𝒂𝒕 𝒍𝒂𝒔𝒕… 🥺💗
+
+𝐈 𝐝𝐨𝐧'𝐭 𝐣𝐮𝐬𝐭 𝐰𝐢𝐬𝐡 𝐲𝐨𝐮 𝐚 𝐡𝐚𝐩𝐩𝐲 𝐛𝐢𝐫𝐭𝐡𝐝𝐚𝐲; 𝐈 𝐰𝐢𝐬𝐡 𝐲𝐨𝐮 𝐚 𝐥𝐢𝐟𝐞 𝐟𝐮𝐥𝐥 𝐨𝐟 𝐥𝐨𝐯𝐞, 𝐩𝐞𝐚𝐜𝐞, 𝐥𝐨𝐲𝐚𝐥𝐭𝐲, 𝐛𝐥𝐞𝐬𝐬𝐢𝐧𝐠𝐬 𝐚𝐧𝐝 𝐛𝐞𝐚𝐮𝐭𝐢𝐟𝐮𝐥 𝐦𝐞𝐦𝐨𝐫𝐢𝐞𝐬. 🕊️💖
+
+*اللـــ♡ـــہ تمہـــ♡ـــیں ہمـــ♡ـــیشہ اپنی حفـــ♡ـــظ و امان میـــ♡ـــں رکھے، تمـــ♡ـــہاری قسمـــ♡ـــت کو خوبصـــ♡ـــورت بنـــ♡ـــائے، تمہاری آنـــ♡ـــکھوں میں کبھـــ♡ـــی اداسی نـــ♡ـــہ آنے دے اور تمہـــ♡ـــیں دنیـــ♡ـــا و آخرت کـــ♡ـــی ہر خوشـــ♡ـــی عطا فرمـــ♡ـــائے۔ آمیـــ♡ـــن یا رب العـــ♡ـــالمین*۔ 🤲🏻🌸
+
+🎂🩷🫂🌍🦋✨👑💌</div>
+</section>
+
 <section class="panel"><h2>One Little Question… 💞</h2><p>Will you send your hubby a little love back?</p>
 <button onclick="showReply()">I Love You Too, Faizan ❤️</button><button onclick="showReply()">Sending You Lots of Love 💗</button>
 <p id="reply">Awww! This little surprise is filled with love for you. ❤️🥹</p></section>
 <p class="small">Made with love • From your Hubby Faizan ❤️</p><p>🎆 Happy Birthday, my Birthday Queen! 🎆</p>
 </main>
+
 <script>
-function unlock(){if(document.getElementById('pass').value==='229'){document.getElementById('lock').style.display='none';document.getElementById('birthday').style.display='block';burst();setTimeout(burst,700);setTimeout(burst,1500)}else{document.getElementById('error').textContent='That code did not open the surprise. Try again 💗'}}
+function unlock(){
+ if(document.getElementById('pass').value==='229'){
+  document.getElementById('lock').style.display='none';
+  document.getElementById('birthday').style.display='block';
+  burst();setTimeout(burst,700);setTimeout(burst,1500);
+ }else{
+  document.getElementById('error').textContent='That code did not open the surprise. Try again 💗';
+ }
+}
 document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 function showReply(){document.getElementById('reply').style.display='block';burst()}
-function floatHeart(){let e=document.createElement('div');e.className='float';e.textContent=['💗','💕','✨','🌸'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),10000)}setInterval(floatHeart,650);
+function floatHeart(){
+ let e=document.createElement('div');e.className='float';
+ e.textContent=['💗','💕','✨','🌸'][Math.floor(Math.random()*4)];
+ e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';
+ e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);
+ setTimeout(()=>e.remove(),10000)
+}
+setInterval(floatHeart,650);
 const c=document.getElementById('fireworks'),ctx=c.getContext('2d');let W,H,parts=[];
-function resize(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',resize);resize();
-function burst(){for(let k=0;k<3;k++){let x=W*(.18+Math.random()*.64),y=H*(.12+Math.random()*.45);for(let i=0;i<65;i++){let a=Math.PI*2*i/65,s=1+Math.random()*3.8;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*30,h:Math.random()*360})}}}
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+addEventListener('resize',resize);resize();
+function burst(){
+ for(let k=0;k<3;k++){
+  let x=W*(.18+Math.random()*.64),y=H*(.12+Math.random()*.45);
+  for(let i=0;i<65;i++){
+   let a=Math.PI*2*i/65,s=1+Math.random()*3.8;
+   parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*30,h:Math.random()*360})
+  }
+ }
+}
 setInterval(()=>{if(document.getElementById('birthday').style.display==='block')burst()},2300);
-function draw(){ctx.clearRect(0,0,W,H);parts=parts.filter(p=>p.life-->0);for(let p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;ctx.fillStyle=`hsla(${p.h},100%,72%,${p.life/100})`;ctx.fillRect(p.x,p.y,3,3)}requestAnimationFrame(draw)}draw();
-</script></body></html>
+function draw(){
+ ctx.clearRect(0,0,W,H);parts=parts.filter(p=>p.life-->0);
+ for(let p of parts){
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;
+  ctx.fillStyle=`hsla(${p.h},100%,72%,${p.life/100})`;ctx.fillRect(p.x,p.y,3,3)
+ }
+ requestAnimationFrame(draw)
+}
+draw();
+</script>
+</body>
+  </html>
