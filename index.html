@@ -53,8 +53,8 @@ p{font-size:1.08rem;line-height:1.7}
 <section class="panel">
 <h2>A Song Just for You 🎶</h2>
 <p>Janam Janam — from <i>Dilwale</i>, sung by Arijit Singh and Antara Mitra. 💗</p>
-<iframe class="song-frame" src="https://www.youtube-nocookie.com/embed/pIBoAh4OXhQ?rel=0" title="Janam Janam - Dilwale official lyrical video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<p class="small">Tap the play button on the video to start the song. If it does not load here, use the link below.</p>
+<iframe id="music" class="song-frame" src="about:blank" data-src="https://www.youtube-nocookie.com/embed/pIBoAh4OXhQ?autoplay=1&amp;playsinline=1&amp;rel=0" title="Janam Janam - Dilwale official lyrical video" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p class="small">The song will try to start automatically when you unlock the surprise. If your browser blocks autoplay, tap Play on the video. 💗</p>
 <p><a href="https://www.youtube.com/watch?v=pIBoAh4OXhQ" target="_blank" rel="noopener" style="color:#ffd1e4">Play Janam Janam on YouTube 🎵</a></p>
 </section>
 
@@ -145,6 +145,11 @@ function unlock(){
  if(document.getElementById('pass').value==='229'){
   document.getElementById('lock').style.display='none';
   document.getElementById('birthday').style.display='block';
+
+  // Load the song as part of the unlock button click, which may allow autoplay.
+  const music=document.getElementById('music');
+  music.src=music.dataset.src;
+
   burst();setTimeout(burst,700);setTimeout(burst,1500);
  }else{
   document.getElementById('error').textContent='That code did not open the surprise. Try again 💗';
@@ -184,4 +189,5 @@ function draw(){
 draw();
 </script>
 </body>
-                                                    </html>
+ </html>
+ 
