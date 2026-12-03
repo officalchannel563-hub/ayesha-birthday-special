@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mrs. Ayesha Faizan ❤️</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,serif;color:#fff;text-align:center;min-height:100vh;
+    background:radial-gradient(circle at top,#6b174e 0,#250b35 48%,#10051d 100%);overflow-x:hidden}
+  .wrap{max-width:850px;margin:auto;padding:28px 16px 60px;position:relative;z-index:1}
+  h1{font-size:clamp(2.1rem,8vw,4.4rem);margin:18px 0 8px;color:#ffd6ed;text-shadow:0 0 18px #ff5bbd}
+  h2{color:#ffe2f2;font-size:clamp(1.3rem,5vw,2rem)}
+  p{font-size:1.12rem;line-height:1.7}
+  .tag{color:#ffd1eb;letter-spacing:2px;text-transform:uppercase}
+  .card{background:#ffffff12;border:1px solid #ffffff35;border-radius:24px;padding:24px;margin:22px auto;backdrop-filter:blur(6px);box-shadow:0 12px 35px #0005}
+  .decor{font-size:clamp(2rem,8vw,4rem);line-height:1.5;word-spacing:12px}
+  button{border:0;border-radius:999px;padding:14px 23px;margin:8px;font-size:1rem;font-weight:bold;cursor:pointer;color:#4c1237;background:linear-gradient(135deg,#ffe0f0,#ff8fc9);box-shadow:0 5px 18px #ff68b466}
+  button:active{transform:scale(.97)}
+  #surprise{display:none;margin-top:18px;font-size:1.1rem;line-height:1.8}
+  .letter{font-style:italic;color:#ffe8f4}
+  .small{font-size:.92rem;color:#f5c9e2}
+  .float{position:fixed;top:-40px;z-index:0;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.15}}
+  .cake{font-size:5rem;filter:drop-shadow(0 0 18px #ff86c9)}
+  .glow{animation:pulse 1.8s infinite alternate}
+  @keyframes pulse{from{text-shadow:0 0 8px #ff8acb}to{text-shadow:0 0 28px #fff,0 0 45px #ff4eb2}}
+  canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<main class="wrap">
+  <div class="tag">A little celebration made with love</div>
+  <h1 class="glow">Happy Birthday!</h1>
+  <h2>Mrs. Ayesha Faizan ❤️</h2>
+  <div class="decor">🎀 🌹 🧸 💝 🍫 🎁</div>
+
+  <section class="card">
+    <div class="cake">🎂</div>
+    <h2>Today is all about you, my Tiddii Bubu!</h2>
+    <p>May Allah bless you with happiness, good health, peace, and countless beautiful moments. May every lovely wish of your heart come true. Ameen. ❤️</p>
+    <button onclick="startFireworks()">🎆 Celebrate with fireworks</button>
+    <button onclick="showSurprise()">🎁 Open your surprise</button>
+    <div id="surprise">
+      <div class="decor">💐 🌷 🧸 🍫 💝 🎁</div>
+      <h2>For my birthday queen 👑</h2>
+      <p class="letter">My love, my sweetheart, my Tiddii Bubu, my jaan — you are so special. I hope your day is filled with smiles, sweet surprises, and all the happiness you deserve. Sending you flowers, chocolates, a teddy, a cake, and lots of love!</p>
+      <p><strong>With love, your hubby Faizan ❤️</strong></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>💌 A special birthday letter</h2>
+    <p class="letter">Happiest Birthday, my love! ❤️🌍🎀<br>
+    My better half, my whole world — may your life always shine with joy. Keep smiling, keep shining, and never forget how precious you are. I pray that Allah keeps you safe, grants you success, and fills your days with barakah. Ameen. 🫀</p>
+    <p><strong>Happy Birthday, Mrs. Ayesha Faizan!</strong></p>
+    <p class="small">Lots of love — Apka hubby Faizan ❤️</p>
+  </section>
+  <p class="decor">🌹 🧸 🍫 🎂 🎁 💐</p>
+  <p class="small">Made especially for Ayesha ❤️</p>
+</main>
+<script>
+function showSurprise(){
+  document.getElementById('surprise').style.display='block';
+  startFireworks();
+}
+function confetti(){
+  const symbols=['💖','🌹','🎀','✨','💐','🎉'];
+  const el=document.createElement('div');
+  el.className='float';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(18+Math.random()*24)+'px';
+  el.style.animationDuration=(4+Math.random()*4)+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),8500);
+}
+setInterval(confetti,450);
+
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let particles=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+addEventListener('resize',resize);resize();
+function burst(x,y){
+  for(let i=0;i<65;i++){
+    const a=Math.random()*Math.PI*2,s=1+Math.random()*4;
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*25,
+      hue:Math.random()*360});
+  }
+}
+function startFireworks(){
+  for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height*.65),i*260);
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+    ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life/90})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,2.3,0,Math.PI*2);ctx.fill();
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
