@@ -1,194 +1,283 @@
-
-<!-- BIRTHDAY SURPRISE ADD-ON: paste this entire block immediately BEFORE </body> in index.html -->
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#260d2d">
+<title>Mrs Ayesha Faizan Birthday Surprise</title>
 <style>
-#scannerGate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#74305c,#321538 55%,#160b20)}
-.scanCard{width:min(92%,480px);padding:28px 20px;border:1px solid #ffffff55;border-radius:26px;background:#ffffff16;box-shadow:0 15px 45px #0008}
-.heartScan{font-size:86px;display:inline-block;filter:drop-shadow(0 0 16px #ff6fae)}
-.scanLine{height:4px;width:0;margin:18px auto;background:#ffd1e4;border-radius:9px;box-shadow:0 0 15px #ff8fbd}
-.scanning .heartScan{animation:heartPulse .7s infinite alternate}
-.scanning .scanLine{animation:scanLine 1.5s forwards}
-@keyframes heartPulse{to{transform:scale(1.16);filter:drop-shadow(0 0 28px #ff6fae)}}
-@keyframes scanLine{to{width:85%}}
-#slideNav{display:none;position:sticky;bottom:8px;z-index:12;margin:15px auto;padding:10px;background:#321538eF;border:1px solid #ffffff44;border-radius:22px;width:max-content;max-width:95%}
-#slideCount{font:12px Arial;color:#ffe0ee;padding:0 8px}
-#teddyStage{display:none;position:fixed;inset:0;z-index:40;background:#160b20ee;place-items:center;padding:20px}
-#dancingTeddy{font-size:110px;display:inline-block}
-.teddyDance #dancingTeddy{animation:teddyBoogie .38s infinite alternate}
-@keyframes teddyBoogie{0%{transform:rotate(-17deg) translateY(0) scale(1)}100%{transform:rotate(17deg) translateY(-22px) scale(1.08)}}
-#fairyStage{display:none;position:fixed;inset:0;z-index:41;background:radial-gradient(circle,#74305c,#160b20);place-items:center;padding:22px}
-#fairy{font-size:64px;display:inline-block;animation:fairyFly 2.2s ease-in-out}
-@keyframes fairyFly{0%{transform:translate(-45vw,25vh) rotate(-20deg);opacity:0}70%{transform:translate(0,0) rotate(8deg);opacity:1}100%{transform:translate(0,0)}}
-#surpriseMsg{font-size:1.25rem;line-height:1.7;max-width:520px}
-#envelopeScene{display:none;position:fixed;inset:0;z-index:42;background:radial-gradient(circle,#74305c,#160b20);place-items:center;padding:20px}
-#envelope{font-size:100px;filter:drop-shadow(0 0 18px #ff9fc5)}
-#keyBtn{font-size:52px;background:transparent;box-shadow:none}
-#giftScene{display:none;position:fixed;inset:0;z-index:43;background:radial-gradient(circle,#74305c,#160b20);place-items:center;padding:20px}
-#giftBox{font-size:105px;display:inline-block;filter:drop-shadow(0 0 20px #ffd1e4)}
-#giftBox.open{animation:giftPop .7s}
-@keyframes giftPop{50%{transform:scale(1.25) rotate(8deg)}}
-.surpriseCard{width:min(92%,540px);padding:25px 18px;border-radius:24px;background:#ffffff17;border:1px solid #ffffff55;box-shadow:0 15px 45px #0008}
-#keepsake{display:none;font-size:58px;animation:giftPop .8s}
-.surpriseHint{font:13px Arial;color:#ffe0ee;line-height:1.6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#74305c,#321538 48%,#160b20);color:#fff;text-align:center;font-family:Georgia,serif}
+button{border:0;border-radius:28px;padding:13px 21px;margin:7px;background:linear-gradient(135deg,#ff83b8,#e83c88);color:#fff;font-weight:bold;font-size:1rem;cursor:pointer}
+button:disabled{opacity:.5}
+input{padding:14px;border:2px solid #ff9dc5;border-radius:14px;text-align:center;font-size:1.4rem;letter-spacing:8px;width:180px}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;color:#ffe0ee;text-shadow:0 0 24px #ff6fae}
+h2{color:#ffd1e4}p{font-size:1.08rem;line-height:1.7}
+.pill{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:8px 15px;font:12px Arial;letter-spacing:2px}
+.card,.panel{width:min(92%,820px);margin:20px auto;padding:25px 20px;border:1px solid #ffffff38;border-radius:24px;background:#ffffff12;box-shadow:0 15px 45px #0005}
+#birthday{display:none;max-width:900px;margin:auto;padding:28px 14px 55px;position:relative;z-index:2}
+.panel{display:none}.panel.active{display:block}
+.icons{font-size:clamp(2.5rem,9vw,4rem);margin:20px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photos figure{margin:0;border-radius:16px;overflow:hidden;background:#ffffff16}
+.photos img{width:100%;height:155px;object-fit:cover}
+.photos figcaption{padding:9px;color:#ffe0ee}
+@media(max-width:520px){.photos{grid-template-columns:1fr 1fr}.photos figure:last-child{grid-column:1/-1}.photos img{height:125px}}
+.feature{padding:14px;margin:10px 0;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff20;line-height:1.6}
+.feature b{color:#ffd1e4}.note{text-align:left;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
+#extra,#reply{display:none}
+#fireworks{position:fixed;inset:0;z-index:5;pointer-events:none}
+.float{position:fixed;bottom:-30px;z-index:1;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.small{font:12px Arial;color:#ffd9e8}
+.song-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-top:12px}
+.love-note{background:linear-gradient(145deg,#ffffff15,#ff7bb51c);border:1px solid #ffb6d433}
+#scanner,#lock,#fairyStage,#envelopeStage,#giftStage{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#74305c,#321538 58%,#160b20)}
+#lock,#fairyStage,#envelopeStage,#giftStage{display:none}
+.stageCard{width:min(94%,520px);padding:25px 20px;border:1px solid #ffffff55;border-radius:25px;background:#ffffff15;box-shadow:0 15px 45px #0007}
+#scanHeart{font-size:100px;border:0;background:transparent;animation:pulse 1s infinite;filter:drop-shadow(0 0 18px #ff83b8)}
+@keyframes pulse{50%{transform:scale(1.16)}}
+#scanStatus{min-height:28px;color:#ffd1e4}
+#teddyDance{display:none;margin:18px auto;padding:16px;border-radius:20px;background:#ffb6d51c;border:1px solid #ffb6d455}
+#dancingTeddy{display:inline-block;font-size:clamp(5rem,22vw,8rem);transform-origin:50% 85%}
+#teddyDance.dancing #dancingTeddy{animation:teddyDance .55s ease-in-out infinite alternate}
+@keyframes teddyDance{to{transform:translateY(-18px) rotate(15deg) scale(1.06)}}
+#fairy{font-size:85px;display:inline-block;animation:fly 2s ease-in-out infinite alternate}
+@keyframes fly{to{transform:translate(15px,-15px) rotate(8deg)}}
+.envelope{font-size:110px;display:inline-block;filter:drop-shadow(0 0 18px #ff83b8)}
+.key{font-size:52px;display:inline-block;animation:keyMove 1s infinite alternate}
+@keyframes keyMove{to{transform:translateX(12px) rotate(25deg)}}
+.gift{font-size:115px;display:inline-block;animation:bob 1s infinite alternate}
+@keyframes bob{to{transform:translateY(-10px) rotate(4deg)}}
+#keepsake{display:none}
+.nav{margin:18px}
 </style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
 
-<section id="scannerGate">
-  <div class="scanCard">
-    <div class="pill">A SPECIAL SURPRISE FOR AYESHA</div>
-    <div id="scanHeart" class="heartScan">💗</div>
-    <h2>Heart Scanner</h2>
-    <p id="scanText">Touch the heart to begin your birthday surprise.</p>
-    <div class="scanLine"></div>
-    <button id="scanBtn" type="button">Touch to Scan ❤️</button>
-  </div>
+<section id="scanner">
+ <div class="stageCard">
+  <div class="pill">A HEART SCAN FOR AYEsHA</div>
+  <h1>One little scan 💗</h1>
+  <p>Birthday Queen, touch the heart to begin your surprise.</p>
+  <button id="scanHeart" aria-label="Start heart scan" onclick="startScan()">💗</button>
+  <p id="scanStatus">Touch the heart to scan</p>
+ </div>
 </section>
 
-<div id="slideNav">
-  <button type="button" id="prevSlide">← Back</button>
-  <span id="slideCount"></span>
-  <button type="button" id="nextSlide">Next →</button>
-</div>
-
-<section id="teddyStage">
-  <div class="surpriseCard">
-    <div id="dancingTeddy">🧸</div>
-    <h2>Yayyy! So Much Happiness! 💗</h2>
-    <p>Sending you a teddy dance full of birthday joy!</p>
-  </div>
+<section id="lock">
+ <div class="stageCard">
+  <div style="font-size:60px">🔐💗</div><div class="pill">A LITTLE SURPRISE JUST FOR YOU</div>
+  <h1>Only for<br><span style="color:#ff9fc5">Ayesha ❤️</span></h1>
+  <p>My Birthday Queen, enter your special code to open the surprise. 🎀</p>
+  <input id="pass" type="password" inputmode="numeric" maxlength="3" placeholder="•••" aria-label="Password"><br>
+  <button onclick="unlock()">Unlock My Surprise 💌</button><p id="error" class="small"></p>
+  <div class="small">A birthday surprise from Faizan</div>
+ </div>
 </section>
 
-<section id="fairyStage">
-  <div class="surpriseCard">
-    <div id="fairy">🧚‍♀️💌</div>
-    <h2>A Little Fairy Delivery!</h2>
-    <p id="surpriseMsg">Ayesha, birthday girl! A special surprise is here just for you, with love and warm wishes.</p>
-    <p class="surpriseHint">Touch the screen to continue</p>
+<main id="birthday">
+ <div class="pill">A SPECIAL DAY • FOR MY SPECIAL PERSON</div>
+ <h1>Happy Birthday<br><span style="color:#ff9fc5">Mrs Ayesha Faizan ❤️</span></h1>
+ <p>My sweet Tiddii Bubu — today is all about you! 🌍🎀</p>
+ <div class="icons">🎂 🌹 🧸 🍫 🎁</div>
+
+ <section class="panel active">
+  <h2>A Song Just for You 🎶</h2>
+  <p>Janam Janam — from <i>Dilwale</i>. 💗</p>
+  <iframe id="music" class="song-frame" src="about:blank" data-src="https://www.youtube-nocookie.com/embed/pIBoAh4OXhQ?playsinline=1&amp;rel=0" title="Janam Janam" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p class="small">If the song does not start automatically, tap Play on the video.</p>
+  <p><a href="https://www.youtube.com/watch?v=pIBoAh4OXhQ" target="_blank" rel="noopener" style="color:#ffd1e4">Play Janam Janam on YouTube 🎵</a></p>
+ </section>
+
+ <section class="panel">
+  <h2>Your Birthday Treats 🎀</h2>
+  <div class="photos">
+   <figure><img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=700&q=85" alt="Birthday cake"><figcaption>Birthday Cake 🎂</figcaption></figure>
+   <figure><img src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=85" alt="Teddy bear"><figcaption>A cuddly Teddy 🧸</figcaption></figure>
+   <figure><img src="https://images.unsplash.com/photo-1548907040-4d42bfc2b5a3?auto=format&fit=crop&w=700&q=85" alt="Chocolates"><figcaption>Sweet Chocolates 🍫</figcaption></figure>
   </div>
+  <p>Flowers, gifts, cake, chocolates and a teddy — a little birthday happiness. 🌹🎁</p>
+ </section>
+
+ <section class="panel">
+  <h2>Why You Are So Special ❤️</h2>
+  <div class="feature">👀 <b>Your beautiful eyes</b><br>Their expressions make every moment feel special.</div>
+  <div class="feature">✨ <b>Your lovely hair and smile</b><br>Those little things that make you unmistakably you.</div>
+  <div class="feature">🌷 <b>Your personality</b><br>Your caring, sweet and thoughtful way of being.</div>
+  <div class="feature">💗 <b>Your heart</b><br>Your kindness and warmth mean so much.</div>
+  <div class="feature">🥰 <b>All the little things</b><br>Your moods, your words, your laughter and our memories.</div>
+ </section>
+
+ <section class="panel">
+  <h2>A Birthday Wish for You 💌</h2>
+  <p class="note">Happiest Birthday my love, my better half, my whole world! ❤️🌍🎀
+
+Meri pyari Ayesha, Allah Pak tumhari zindagi ko khushiyon, sehat, sukoon aur kamyabiyon se bhar de. Tumhari har jaiz dua qubool ho, tum hamesha muskurati raho aur tumhare har naye din mein rehmat aur barkat ho.
+
+I hope your birthday is as beautiful and special as you are. Thank you for being you. May this new year bring countless reasons to smile.
+
+Lots of love,
+Apka Hubby Faizan ❤️</p>
+  <button onclick="document.getElementById('extra').style.display='block';this.style.display='none'">Open One More Note 💌</button>
+  <p id="extra" class="note">Meri shahzadi, meri gudiya rani — you deserve happiness, respect, peace and every beautiful thing life can bring. Keep shining and keep smiling. Happy Birthday once again! ❤️🌹</p>
+ </section>
+
+ <section class="panel love-note">
+  <h2>A Special Birthday Note 💗</h2>
+  <div class="note">༺ Happy Birthday, My Favorite Person 🥹🫀🌍 ༻
+
+تمہاری ہنسی سے روشن میری ہر شام رہے،
+تمہارے نام سے شروع ہر خوشی کا پیغام رہے،
+خدا کرے تمہارے چہرے پہ مسکراہٹ سجی رہے،
+تمہاری زندگی محبتوں کے نام رہے۔ 🥹🌹🫀
+
+On your special day, I wish you all the happiness in this world. May Allah protect you from every sadness, bless your heart with peace, open the doors of success for you, and give you countless reasons to smile. آمین ثم آمین۔ 🤲🏻💖🕊️
+
+میری شہزادی 💗
+آئی لو یو 💗
+میری جان 💗
+
+I wish you a life full of peace, blessings and beautiful memories. Allah tumhein hamesha khush rakhe. 🤲🏻🌸</div>
+ </section>
+
+ <section class="panel">
+  <h2>One Little Question… 💞</h2>
+  <p>Would you like to send a little birthday love back?</p>
+  <button onclick="showReply()">I Love You Too, Faizan ❤️</button>
+  <button onclick="showReply()">Sending You Lots of Love 💗</button>
+  <p id="reply">Thank you for sharing this birthday moment! ❤️🥹</p>
+  <div id="teddyDance"><span id="dancingTeddy">🧸</span><p>Yayyy! Teddy is dancing with happiness! 🥳</p></div>
+ </section>
+ <div class="nav">
+  <button id="backBtn" onclick="moveSlide(-1)" style="display:none">← Back</button>
+  <span id="slideCount" class="small">1 / 6</span>
+  <button id="nextBtn" onclick="moveSlide(1)">Next →</button>
+ </div>
+ <p class="small">Made with care • Birthday wishes for Ayesha ❤️</p>
+ <p>🎆 Happy Birthday, Birthday Queen! 🎆</p>
+</main>
+
+<section id="fairyStage" onclick="fairyTap()">
+ <div class="stageCard">
+  <div id="fairy">🧚‍♀️✨</div>
+  <h2 id="fairyMessage">Ayesha Birthday Girl 🎀<br>Apka liya apka hubby ki taraf say ek surprise ha!</h2>
+  <p id="fairyHint">Screen ko touch karein 💗</p>
+ </div>
 </section>
 
-<section id="envelopeScene">
-  <div class="surpriseCard">
-    <div id="envelope">✉️</div>
-    <h2>Your Secret Birthday Envelope</h2>
-    <p class="surpriseHint">The little key is waiting below. Touch it to unlock your surprise.</p>
-    <button id="keyBtn" type="button" aria-label="Use key">🗝️</button>
-    <p id="keyText" class="surpriseHint">Touch the key to open the lock 🔒</p>
-  </div>
+<section id="envelopeStage">
+ <div class="stageCard">
+  <div class="envelope">✉️💌</div>
+  <h2>A special envelope for you</h2>
+  <p>Isay kholne ke liye key par touch karein.</p>
+  <button class="key" onclick="unlockEnvelope()">🗝️</button>
+  <p id="keyStatus" class="small">Touch the key to open the envelope</p>
+ </div>
 </section>
 
-<section id="giftScene">
-  <div class="surpriseCard">
-    <div id="giftBox">🎁</div>
-    <h2 id="giftTitle">One Last Birthday Gift</h2>
-    <p id="giftHint" class="surpriseHint">Touch the gift box to open it.</p>
-    <div id="keepsake">💖✨🌸</div>
-    <p id="giftMessage" style="display:none;line-height:1.7">May your days be filled with happiness, peace, laughter and beautiful memories. Happy Birthday, Ayesha! 🎂</p>
+<section id="giftStage">
+ <div class="stageCard">
+  <h2 id="giftTitle">One last birthday gift 🎁</h2>
+  <button class="gift" onclick="openGift()" aria-label="Open gift">🎁</button>
+  <p id="giftHint">Gift box ko touch karein</p>
+  <div id="keepsake">
+   <div style="font-size:70px">🌷🎂💗</div>
+   <h2>Happy Birthday, Ayesha!</h2>
+   <p>May your days be filled with happiness, peace, kindness and countless beautiful memories. Allah tumhein hamesha khush rakhe. آمین 🤲🏻</p>
+   <p>With warm birthday wishes — Faizan 🎀</p>
   </div>
+ </div>
 </section>
 
 <script>
-(function(){
-  const $=id=>document.getElementById(id);
-  const scanner=$('scannerGate'), lock=$('lock'), birthday=$('birthday');
-  const scanBtn=$('scanBtn'), scanText=$('scanText');
-  let scanStarted=false, slides=[], slideIndex=0, surpriseStarted=false, fairyStep=0;
-
-  // Scanner appears before the existing password screen.
-  if(lock) lock.style.display='none';
-  scanBtn.addEventListener('click',()=>{
-    if(scanStarted)return;
-    scanStarted=true;
-    scanner.classList.add('scanning');
-    scanText.textContent='Scanning your birthday happiness... 💗';
-    scanBtn.disabled=true;
-    setTimeout(()=>{
-      scanner.style.display='none';
-      if(lock) lock.style.display='grid';
-    },1800);
-  });
-
-  // Turn the existing birthday panels into manual touch-controlled slides.
-  function initSlides(){
-    if(!birthday)return;
-    slides=Array.from(birthday.querySelectorAll(':scope > .panel'));
-    if(!slides.length)return;
-    slides.forEach((s,i)=>s.style.display=i===0?'block':'none');
-    $('slideNav').style.display='block';
-    updateSlides();
+const $=id=>document.getElementById(id);
+let slide=0, fairyStep=0, scanStarted=false, giftOpened=false;
+const panels=()=>Array.from(document.querySelectorAll('#birthday .panel'));
+function startScan(){
+ if(scanStarted)return; scanStarted=true;
+ $('scanStatus').textContent='Scanning your birthday heart… 💓';
+ $('scanHeart').disabled=true;
+ setTimeout(()=>{$('scanStatus').textContent='Heart scan complete! 💗';},1100);
+ setTimeout(()=>{$('scanner').style.display='none';$('lock').style.display='flex';$('pass').focus();},1900);
+}
+function unlock(){
+ if($('pass').value==='229'){
+  $('lock').style.display='none';$('birthday').style.display='block';
+  const m=$('music');m.src=m.dataset.src;
+  showSlide(0);burst();setTimeout(burst,600);setTimeout(burst,1300);
+ }else{$('error').textContent='Wrong code — please try again 💗';}
+}
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function showSlide(n){
+ const p=panels();slide=Math.max(0,Math.min(n,p.length-1));
+ p.forEach((el,i)=>el.classList.toggle('active',i===slide));
+ $('backBtn').style.display=slide===0?'none':'inline-block';
+ $('nextBtn').style.display=slide===p.length-1?'none':'inline-block';
+ $('slideCount').textContent=(slide+1)+' / '+p.length;
+}
+function moveSlide(d){showSlide(slide+d);window.scrollTo({top:0,behavior:'smooth'});}
+function showReply(){
+ $('reply').style.display='block';$('teddyDance').style.display='block';
+ $('teddyDance').classList.add('dancing');
+ burst();setTimeout(burst,450);setTimeout(burst,900);
+ setTimeout(()=>{
+  $('birthday').style.display='none';
+  $('fairyStage').style.display='flex';
+  fairyStep=0;
+ },4200);
+}
+function fairyTap(){
+ if(fairyStep===0){
+  $('fairyMessage').textContent='Ayesha, yeh surprise sirf aap ke liye hai! 💗';
+  $('fairyHint').textContent='Ab dobara touch karein — envelope aa jayega';
+  fairyStep=1;
+ }else{
+  $('fairyStage').style.display='none';
+  $('envelopeStage').style.display='flex';
+ }
+}
+function unlockEnvelope(){
+ $('keyStatus').textContent='Click! Envelope unlocked 💌';
+ const env=$('envelopeStage').querySelector('.envelope');
+ env.textContent='💌✨';
+ setTimeout(()=>{$('envelopeStage').style.display='none';$('giftStage').style.display='flex';},900);
+}
+function openGift(){
+ if(giftOpened)return;giftOpened=true;
+ $('giftTitle').textContent='Surprise! 🎉';
+ $('giftHint').style.display='none';
+ $('giftStage').querySelector('.gift').textContent='🎀';
+ $('keepsake').style.display='block';
+ burst();setTimeout(burst,500);setTimeout(burst,1000);
+}
+function floatHeart(){
+ let e=document.createElement('div');e.className='float';
+ e.textContent=['💗','💕','✨','🌸'][Math.floor(Math.random()*4)];
+ e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';
+ e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);
+ setTimeout(()=>e.remove(),10000);
+}
+setInterval(floatHeart,850);
+const c=$('fireworks'),ctx=c.getContext('2d');let W,H,parts=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+addEventListener('resize',resize);resize();
+function burst(){
+ for(let k=0;k<3;k++){
+  let x=W*(.18+Math.random()*.64),y=H*(.12+Math.random()*.45);
+  for(let i=0;i<45;i++){
+   let a=Math.PI*2*i/45,s=1+Math.random()*3.8;
+   parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*30,h:Math.random()*360});
   }
-  function updateSlides(){
-    slides.forEach((s,i)=>s.style.display=i===slideIndex?'block':'none');
-    $('slideCount').textContent=(slideIndex+1)+' / '+slides.length;
-    $('prevSlide').disabled=slideIndex===0;
-    $('nextSlide').textContent=slideIndex===slides.length-1?'Finish':'Next →';
-  }
-  $('prevSlide').addEventListener('click',()=>{if(slideIndex>0){slideIndex--;updateSlides()}});
-  $('nextSlide').addEventListener('click',()=>{
-    if(slideIndex<slides.length-1){slideIndex++;updateSlides()}
-    else {$('slideNav').style.display='none';}
-  });
-
-  // Replace existing unlock so the scanner is followed by the original password.
-  window.unlock=function(){
-    if($('pass').value==='229'){
-      $('lock').style.display='none';
-      $('birthday').style.display='block';
-      initSlides();
-      if(typeof burst==='function'){burst();setTimeout(burst,700);setTimeout(burst,1500)}
-    }else $('error').textContent='That code did not open the surprise. Try again 💗';
-  };
-
-  // Final love-response buttons launch the teddy, then the fairy envelope.
-  window.showReply=function(){
-    $('reply').style.display='block';
-    if(typeof burst==='function')burst();
-    if(surpriseStarted)return;
-    surpriseStarted=true;
-    $('teddyStage').style.display='grid';
-    $('teddyStage').classList.add('teddyDance');
-    setTimeout(()=>{
-      $('teddyStage').style.display='none';
-      $('fairyStage').style.display='grid';
-      fairyStep=0;
-    },4200);
-  };
-
-  // First touch dismisses the fairy's message; second touch reveals the envelope.
-  $('fairyStage').addEventListener('click',()=>{
-    if(fairyStep===0){
-      $('surpriseMsg').style.display='none';
-      $('fairy').textContent='🧚‍♀️✨';
-      fairyStep=1;
-    }else{
-      $('fairyStage').style.display='none';
-      $('envelopeScene').style.display='grid';
-    }
-  });
-
-  // Key animation unlocks the envelope and reveals the gift box.
-  $('keyBtn').addEventListener('click',()=>{
-    $('keyBtn').textContent='🔑';
-    $('keyText').textContent='Click! The envelope is unlocked! 💗';
-    $('envelope').textContent='💌';
-    setTimeout(()=>{
-      $('envelopeScene').style.display='none';
-      $('giftScene').style.display='grid';
-    },900);
-  });
-
-  $('giftBox').addEventListener('click',()=>{
-    if($('giftBox').classList.contains('open'))return;
-    $('giftBox').classList.add('open');
-    $('giftBox').textContent='🎀';
-    $('giftHint').style.display='none';
-    setTimeout(()=>{
-      $('giftBox').style.display='none';
-      $('keepsake').style.display='block';
-      $('giftMessage').style.display='block';
-      $('giftTitle').textContent='A Little Birthday Keepsake for You 💝';
-    },650);
-  });
-})();
+ }
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);parts=parts.filter(p=>p.life-->0);
+ for(let p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;ctx.fillStyle=`hsla(${p.h},100%,72%,${p.life/100})`;ctx.fillRect(p.x,p.y,3,3);}
+ requestAnimationFrame(draw);
+}
+draw();
 </script>
-<!-- END BIRTHDAY SURPRISE ADD-ON -->
- 
+</body>
+  </html>
