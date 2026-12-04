@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,12 +8,12 @@
 <title>Mrs Ayesha Faizan Birthday Surprise</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#74305c,#321538 48%,#160b20);color:#fff;text-align:center;font-family:Georgia,serif}
-button{border:0;border-radius:28px;padding:13px 21px;margin:7px;background:linear-gradient(135deg,#ff83b8,#e83c88);color:#fff;font-weight:bold;font-size:1rem;cursor:pointer}
-button:disabled{opacity:.5}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#74305c,#321538 48%,#160b20);color:white;text-align:center;font-family:Georgia,serif}
+button{border:0;border-radius:28px;padding:13px 21px;margin:7px;background:linear-gradient(135deg,#ff83b8,#e83c88);color:white;font-weight:bold;font-size:1rem;cursor:pointer}
 input{padding:14px;border:2px solid #ff9dc5;border-radius:14px;text-align:center;font-size:1.4rem;letter-spacing:8px;width:180px}
 h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;color:#ffe0ee;text-shadow:0 0 24px #ff6fae}
-h2{color:#ffd1e4}p{font-size:1.08rem;line-height:1.7}
+h2{color:#ffd1e4}
+p{font-size:1.08rem;line-height:1.7}
 .pill{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:8px 15px;font:12px Arial;letter-spacing:2px}
 .card,.panel{width:min(92%,820px);margin:20px auto;padding:25px 20px;border:1px solid #ffffff38;border-radius:24px;background:#ffffff12;box-shadow:0 15px 45px #0005}
 #birthday{display:none;max-width:900px;margin:auto;padding:28px 14px 55px;position:relative;z-index:2}
@@ -50,6 +51,10 @@ h2{color:#ffd1e4}p{font-size:1.08rem;line-height:1.7}
 .gift{font-size:115px;display:inline-block;animation:bob 1s infinite alternate}
 @keyframes bob{to{transform:translateY(-10px) rotate(4deg)}}
 #keepsake{display:none}
+#proposal{display:none}
+#ringBox{font-size:120px;display:inline-block;animation:bob 1s infinite alternate}
+#ringReveal{display:none;font-size:90px;animation:ringPop 1s ease}
+@keyframes ringPop{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:scale(1);opacity:1}}
 .nav{margin:18px}
 </style>
 </head>
@@ -58,21 +63,23 @@ h2{color:#ffd1e4}p{font-size:1.08rem;line-height:1.7}
 
 <section id="scanner">
  <div class="stageCard">
-  <div class="pill">A HEART SCAN FOR AYEsHA</div>
+  <div class="pill">A HEART SCAN FOR AYESHA</div>
   <h1>One little scan 💗</h1>
   <p>Birthday Queen, touch the heart to begin your surprise.</p>
-  <button id="scanHeart" aria-label="Start heart scan" onclick="startScan()">💗</button>
+  <button id="scanHeart" onclick="startScan()">💗</button>
   <p id="scanStatus">Touch the heart to scan</p>
  </div>
 </section>
 
 <section id="lock">
  <div class="stageCard">
-  <div style="font-size:60px">🔐💗</div><div class="pill">A LITTLE SURPRISE JUST FOR YOU</div>
+  <div style="font-size:60px">🔐💗</div>
+  <div class="pill">A LITTLE SURPRISE JUST FOR YOU</div>
   <h1>Only for<br><span style="color:#ff9fc5">Ayesha ❤️</span></h1>
-  <p>My Birthday Queen, enter your special code to open the surprise. 🎀</p>
-  <input id="pass" type="password" inputmode="numeric" maxlength="3" placeholder="•••" aria-label="Password"><br>
-  <button onclick="unlock()">Unlock My Surprise 💌</button><p id="error" class="small"></p>
+  <p>Enter your special code to open the surprise. 🎀</p>
+  <input id="pass" type="password" inputmode="numeric" maxlength="3" placeholder="•••"><br>
+  <button onclick="unlock()">Unlock My Surprise 💌</button>
+  <p id="error" class="small"></p>
   <div class="small">A birthday surprise from Faizan</div>
  </div>
 </section>
@@ -85,17 +92,17 @@ h2{color:#ffd1e4}p{font-size:1.08rem;line-height:1.7}
 
  <section class="panel active">
   <h2>A Song Just for You 🎶</h2>
-  <p>Janam Janam — from <i>Dilwale</i>. 💗</p>
-  <iframe id="music" class="song-frame" src="about:blank" data-src="https://www.youtube-nocookie.com/embed/pIBoAh4OXhQ?playsinline=1&amp;rel=0" title="Janam Janam" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  <p class="small">If the song does not start automatically, tap Play on the video.</p>
-  <p><a href="https://www.youtube.com/watch?v=pIBoAh4OXhQ" target="_blank" rel="noopener" style="color:#ffd1e4">Play Janam Janam on YouTube 🎵</a></p>
+  <p>Janam Janam — from Dilwale. 💗</p>
+  <iframe id="music" class="song-frame" src="about:blank" title="Janam Janam" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p class="small">If autoplay is blocked, tap Play and unmute.</p>
+  <p><a href="https://www.youtube.com/watch?v=pIBoAh4OXhQ" target="_blank" style="color:#ffd1e4">Play on YouTube 🎵</a></p>
  </section>
 
  <section class="panel">
   <h2>Your Birthday Treats 🎀</h2>
   <div class="photos">
-   <figure><img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=700&q=85" alt="Birthday cake"><figcaption>Birthday Cake 🎂</figcaption></figure>
-   <figure><img src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=85" alt="Teddy bear"><figcaption>A cuddly Teddy 🧸</figcaption></figure>
+   <figure><img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=700&q=85" alt="Cake"><figcaption>Birthday Cake 🎂</figcaption></figure>
+   <figure><img src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=85" alt="Teddy"><figcaption>A cuddly Teddy 🧸</figcaption></figure>
    <figure><img src="https://images.unsplash.com/photo-1548907040-4d42bfc2b5a3?auto=format&fit=crop&w=700&q=85" alt="Chocolates"><figcaption>Sweet Chocolates 🍫</figcaption></figure>
   </div>
   <p>Flowers, gifts, cake, chocolates and a teddy — a little birthday happiness. 🌹🎁</p>
@@ -133,23 +140,24 @@ Apka Hubby Faizan ❤️</p>
 خدا کرے تمہارے چہرے پہ مسکراہٹ سجی رہے،
 تمہاری زندگی محبتوں کے نام رہے۔ 🥹🌹🫀
 
-On your special day, I wish you all the happiness in this world. May Allah protect you from every sadness, bless your heart with peace, open the doors of success for you, and give you countless reasons to smile. آمین ثم آمین۔ 🤲🏻💖🕊️
+On your special day, I wish you all the happiness in this world. May Allah protect you, bless your heart with peace, open the doors of success for you, and give you countless reasons to smile. آمین ثم آمین۔ 🤲🏻💖🕊️
 
 میری شہزادی 💗
 آئی لو یو 💗
 میری جان 💗
 
-I wish you a life full of peace, blessings and beautiful memories. Allah tumhein hamesha khush rakhe. 🤲🏻🌸</div>
+Allah tumhein hamesha khush rakhe. 🤲🏻🌸</div>
  </section>
 
  <section class="panel">
-  <h2>One Little Question… 💞</h2>
+  <h2>One Little Birthday Question… 💞</h2>
   <p>Would you like to send a little birthday love back?</p>
   <button onclick="showReply()">I Love You Too, Faizan ❤️</button>
   <button onclick="showReply()">Sending You Lots of Love 💗</button>
   <p id="reply">Thank you for sharing this birthday moment! ❤️🥹</p>
   <div id="teddyDance"><span id="dancingTeddy">🧸</span><p>Yayyy! Teddy is dancing with happiness! 🥳</p></div>
  </section>
+
  <div class="nav">
   <button id="backBtn" onclick="moveSlide(-1)" style="display:none">← Back</button>
   <span id="slideCount" class="small">1 / 6</span>
@@ -162,7 +170,7 @@ I wish you a life full of peace, blessings and beautiful memories. Allah tumhein
 <section id="fairyStage" onclick="fairyTap()">
  <div class="stageCard">
   <div id="fairy">🧚‍♀️✨</div>
-  <h2 id="fairyMessage">Ayesha Birthday Girl 🎀<br>Apka liya apka hubby ki taraf say ek surprise ha!</h2>
+  <h2 id="fairyMessage">Ayesha Birthday Girl 🎀<br>Apka liya apka hubby Faizan ki taraf say ek surprise aaya hai!</h2>
   <p id="fairyHint">Screen ko touch karein 💗</p>
  </div>
 </section>
@@ -180,7 +188,7 @@ I wish you a life full of peace, blessings and beautiful memories. Allah tumhein
 <section id="giftStage">
  <div class="stageCard">
   <h2 id="giftTitle">One last birthday gift 🎁</h2>
-  <button class="gift" onclick="openGift()" aria-label="Open gift">🎁</button>
+  <button class="gift" onclick="openGift()">🎁</button>
   <p id="giftHint">Gift box ko touch karein</p>
   <div id="keepsake">
    <div style="font-size:70px">🌷🎂💗</div>
@@ -191,23 +199,39 @@ I wish you a life full of peace, blessings and beautiful memories. Allah tumhein
  </div>
 </section>
 
+<section id="proposalStage" style="display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#74305c,#321538 58%,#160b20)">
+ <div class="stageCard">
+  <div id="ringBox">💍🎁</div>
+  <h2 id="proposalTitle">A special birthday keepsake 💗</h2>
+  <p id="proposalText">A little symbol of a beautiful birthday memory, sent with warm wishes.</p>
+  <button id="acceptBtn" onclick="acceptSurprise()">Yesss, Accept! 💗</button>
+  <div id="ringReveal">💍✨</div>
+  <div id="finalTeddy" style="display:none;font-size:100px">🧸💃</div>
+  <p id="finalMessage" style="display:none">Yayyy! Birthday surprise accepted! 🎉💗</p>
+ </div>
+</section>
+
 <script>
 const $=id=>document.getElementById(id);
-let slide=0, fairyStep=0, scanStarted=false, giftOpened=false;
+let slide=0,fairyStep=0,scanStarted=false,giftOpened=false,boxOpened=false;
 const panels=()=>Array.from(document.querySelectorAll('#birthday .panel'));
+
 function startScan(){
- if(scanStarted)return; scanStarted=true;
+ if(scanStarted)return;
+ scanStarted=true;
  $('scanStatus').textContent='Scanning your birthday heart… 💓';
  $('scanHeart').disabled=true;
- setTimeout(()=>{$('scanStatus').textContent='Heart scan complete! 💗';},1100);
+ setTimeout(()=>$('scanStatus').textContent='Heart scan complete! 💗',1100);
  setTimeout(()=>{$('scanner').style.display='none';$('lock').style.display='flex';$('pass').focus();},1900);
 }
 function unlock(){
  if($('pass').value==='229'){
-  $('lock').style.display='none';$('birthday').style.display='block';
-  const m=$('music');m.src=m.dataset.src;
+  $('lock').style.display='none';
+  $('birthday').style.display='block';
+  const m=$('music');
+  m.src='https://www.youtube-nocookie.com/embed/pIBoAh4OXhQ?autoplay=1&mute=1&playsinline=1&rel=0';
   showSlide(0);burst();setTimeout(burst,600);setTimeout(burst,1300);
- }else{$('error').textContent='Wrong code — please try again 💗';}
+ }else $('error').textContent='Wrong code — please try again 💗';
 }
 $('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 function showSlide(n){
@@ -219,7 +243,8 @@ function showSlide(n){
 }
 function moveSlide(d){showSlide(slide+d);window.scrollTo({top:0,behavior:'smooth'});}
 function showReply(){
- $('reply').style.display='block';$('teddyDance').style.display='block';
+ $('reply').style.display='block';
+ $('teddyDance').style.display='block';
  $('teddyDance').classList.add('dancing');
  burst();setTimeout(burst,450);setTimeout(burst,900);
  setTimeout(()=>{
@@ -230,8 +255,8 @@ function showReply(){
 }
 function fairyTap(){
  if(fairyStep===0){
-  $('fairyMessage').textContent='Ayesha, yeh surprise sirf aap ke liye hai! 💗';
-  $('fairyHint').textContent='Ab dobara touch karein — envelope aa jayega';
+  $('fairyMessage').textContent='Ayesha Faizan 🎀 Apka liya apky Hubby Faizan ki taraf say ek aur surprise hai! 💗';
+  $('fairyHint').textContent='Dobara screen touch karein — envelope aa jayega';
   fairyStep=1;
  }else{
   $('fairyStage').style.display='none';
@@ -239,24 +264,45 @@ function fairyTap(){
  }
 }
 function unlockEnvelope(){
- $('keyStatus').textContent='Click! Envelope unlocked 💌';
- const env=$('envelopeStage').querySelector('.envelope');
- env.textContent='💌✨';
- setTimeout(()=>{$('envelopeStage').style.display='none';$('giftStage').style.display='flex';},900);
+ $('keyStatus').textContent='Envelope unlocked! 💌';
+ $('envelopeStage').querySelector('.envelope').textContent='💌✨';
+ setTimeout(()=>{
+  $('envelopeStage').style.display='none';
+  $('giftStage').style.display='flex';
+ },900);
 }
 function openGift(){
- if(giftOpened)return;giftOpened=true;
+ if(giftOpened)return;
+ giftOpened=true;
  $('giftTitle').textContent='Surprise! 🎉';
  $('giftHint').style.display='none';
  $('giftStage').querySelector('.gift').textContent='🎀';
  $('keepsake').style.display='block';
- burst();setTimeout(burst,500);setTimeout(burst,1000);
+ burst();setTimeout(burst,500);
+ setTimeout(()=>{
+  $('giftStage').style.display='none';
+  $('proposalStage').style.display='flex';
+ },2500);
+}
+function acceptSurprise(){
+ if(boxOpened)return;
+ boxOpened=true;
+ $('ringBox').textContent='💍';
+ $('proposalTitle').textContent='Surprise accepted! 🎉';
+ $('proposalText').textContent='A beautiful keepsake to remember this special birthday moment. 💗';
+ $('acceptBtn').style.display='none';
+ $('ringReveal').style.display='block';
+ $('finalTeddy').style.display='block';
+ $('finalMessage').style.display='block';
+ burst();setTimeout(burst,400);setTimeout(burst,800);setTimeout(burst,1200);
 }
 function floatHeart(){
  let e=document.createElement('div');e.className='float';
  e.textContent=['💗','💕','✨','🌸'][Math.floor(Math.random()*4)];
- e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';
- e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);
+ e.style.left=Math.random()*100+'vw';
+ e.style.fontSize=(16+Math.random()*22)+'px';
+ e.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(e);
  setTimeout(()=>e.remove(),10000);
 }
 setInterval(floatHeart,850);
@@ -274,10 +320,15 @@ function burst(){
 }
 function draw(){
  ctx.clearRect(0,0,W,H);parts=parts.filter(p=>p.life-->0);
- for(let p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;ctx.fillStyle=`hsla(${p.h},100%,72%,${p.life/100})`;ctx.fillRect(p.x,p.y,3,3);}
+ for(let p of parts){
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;
+  ctx.fillStyle=`hsla(${p.h},100%,72%,${p.life/100})`;
+  ctx.fillRect(p.x,p.y,3,3);
+ }
  requestAnimationFrame(draw);
 }
 draw();
 </script>
 </body>
-                                                                                                                                                                             </html>
+ </html>
+ 
